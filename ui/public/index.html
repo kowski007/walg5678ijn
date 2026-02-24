@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CW Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span>CW</span> GEN</div>
+    <ul class="nav-links">
+      <li>
+        <a href="#generate" data-page="generate" class="nav-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20" /></svg>
+          <span>Generate</span>
+        </a>
+      </li>
+      <li>
+        <a href="#history" data-page="history" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span>History</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">v1.44.0</div>
+  </aside>
+
+  <main>
+    <header class="header">
+      <h1 id="pageTitle">Dashboard</h1>
+      <div style="display:flex; gap:12px">
+        <div style="text-align:right">
+          <div style="font-size:10px; color:var(--text-muted)">SESSION</div>
+          <div style="font-size:14px; font-weight:700" id="counterGenerated">0</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-scroll">
+      <div id="page-generate" class="dashboard-grid">
+        <section class="panel">
+          <h2>Config</h2>
+          <form id="genForm">
+            <div class="form-group">
+              <label>Network</label>
+              <select id="chainSelect" name="chain"><option>Loading...</option></select>
+            </div>
+            <div class="form-group">
+              <label>Format</label>
+              <select id="formatSelect" name="format"><option value="">Default</option></select>
+            </div>
+            <div class="form-group">
+              <label>Amount</label>
+              <input name="number" type="number" value="1" min="1" max="100" />
+            </div>
+            <div class="form-group">
+              <label>Mnemonic</label>
+              <input name="mnemonic" placeholder="Optional" />
+            </div>
+            <div class="button-row">
+              <button type="submit">Generate</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>
+            Output
+            <label style="font-size:11px; cursor:pointer"><input type="checkbox" id="togglePrivate"> Keys</label>
+          </h2>
+          <div id="result">
+            <div style="color:var(--text-muted); text-align:center; padding:40px; font-size:13px">Waiting for input...</div>
+          </div>
+        </section>
+      </div>
+
+      <div id="page-history" class="hidden">
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; margin-bottom:16px">
+            <h2>Log</h2>
+            <button id="clearHistory" class="small-btn" style="color:var(--danger)">Clear</button>
+          </div>
+          <ul id="historyList"></ul>
+          <div style="display:flex; justify-content:center; gap:10px; margin-top:16px; align-items:center">
+            <button id="historyPrev" class="small-btn secondary">Prev</button>
+            <span id="historyPageInfo" style="font-size:12px"></span>
+            <button id="historyNext" class="small-btn secondary">Next</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
