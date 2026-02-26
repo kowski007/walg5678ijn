@@ -125,7 +125,7 @@
     "@ton/crypto": "^3.3.0",
     "@ton/ton": "^16.2.2",
     "@yerofey/dogecoin-bip84": "^0.0.5",
-    "@yerofey/litecoin-bip84": "^0.0.5",
+    "@yerofey/litecoin-bip84": "^0.0.6",
     "bigint-buffer": "^1.1.5",
     "bip32": "^5.0.0",
     "bip39": "^3.1.0",
